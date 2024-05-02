@@ -17,7 +17,8 @@ public partial class BankService
 {
     public partial class OrderService
     {
-        public Order GetOrder(int id){...}
+        public Order GetOrder(int id)
+        {...}
     }
 }
 ...
@@ -34,7 +35,8 @@ _Sync scenario:_
 [Async(Interface = Interface.Sync)]
 partial class AccountService
 {
-    public async Task<Account> GetAccountAsync(int id){...}
+    public async Task<Account> GetAccountAsync(int id)
+    {...}
 }
 ...
 
@@ -48,7 +50,7 @@ static void Main()
 
 #### "Partial Class" use cases
 
-###### Generating additional asynchronous methods for the given class:
+_Generating additional asynchronous methods for the given class:_
 
 <table style="width:100%">
 <tr><td> User Code</td> <td> Additional generated code </td></tr>
@@ -60,7 +62,8 @@ public partial class BankService
 {
     public partial class OrderService
     {
-        public Order GetOrder(int id) {...}
+        public Order GetOrder(int id) 
+        {...}
 ```
 
 </td>
@@ -79,7 +82,7 @@ public partial class BankService
 </tr>
 </table>
 
-###### Generating additional synchronous methods for the given class: 
+_Generating additional synchronous methods for the given class:_
 
 <table style="width:100%">
 <tr><td> User Code</td> <td> Additional generated code </td></tr>
@@ -89,7 +92,8 @@ public partial class BankService
 [Async(Interface = Interface.Sync)]
 partial class AccountService
 {
-    public async Task<Account> GetAccountAsync(int id){...}
+    public async Task<Account> GetAccountAsync(int id)
+    {...}
 ```
 
 </td>
@@ -106,7 +110,7 @@ partial class AccountService
 </tr>
 </table>
 
-###### Generating additional synchronous and asynchronous methods for the given class: 
+_Generating additional synchronous and asynchronous methods for the given class:_ 
 
 <table style="width:100%">
 <tr><td> User Code</td> <td> Additional generated code </td></tr>
@@ -141,7 +145,7 @@ partial class BankService
 
 #### "Extension Methods" use cases
 
-###### Generating additional asynchronous methods for the given class:
+_Generating additional asynchronous methods for the given class:_
 
 <table >
 <tr><td> User Code</td> <td> Additional generated code </td></tr>
@@ -165,15 +169,16 @@ public static class BankServiceExtensions
 {
     public static class OrderService
     {
-        public static Task<Order> GetOrderAsync(this OrderService service, int id)
-            => Task.Run(() => service.GetOrder(id));
+        public static Task<Order> 
+            GetOrderAsync(this OrderService service, int id)
+                => Task.Run(() => service.GetOrder(id));
 ```
 
 </td>
 </tr>
 </table>
 
-###### Generating additional synchronous methods for the given class: 
+_Generating additional synchronous methods for the given class:_ 
 
 <table >
 <tr><td> User Code</td> <td> Additional generated code </td></tr>
@@ -204,14 +209,16 @@ public static class AccountServiceExtensions
 </tr>
 </table>
 
-###### Generating additional synchronous and asynchronous methods for the given class: 
+_Generating additional synchronous and asynchronous methods for the given class:_
 
 <table style="width:100%">
 <tr><td> User Code</td> <td> Additional generated code </td></tr>
 <tr><td> 
 
 ```C#
-[Async(Interface = Interface.Full)]
+[Async(
+    Algorithm = Algorithm.ExtensionMethods, 
+    Interface = Interface.Full)]
 partial class BankService
 {
     public async Task<Account> GetAccountAsync(int id)
@@ -224,13 +231,15 @@ partial class BankService
 <td>
 
 ```C#
-partial class BankService
+public static class BankServiceExtensions
 {
-    public Account GetAccount(int id)
-        => GetAccountAsync(id).Result;
+    public static Account 
+        GetAccount(this AccountService service, int id)
+            => service.GetAccountAsync(id).Result;
 
-    public Task<User> GetUserAsync(string name)
-        => Task.Run(() => GetUser(name));
+    public Task<User> 
+        GetUserAsync(this AccountService service, string name)
+            => Task.Run(() => service.GetUser(name));
 ```
 
 </td>
