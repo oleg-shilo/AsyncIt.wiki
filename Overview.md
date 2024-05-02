@@ -86,7 +86,7 @@ class Application
 
 It works great, the code is readable, and life is great.
 
-Now, you decided that you want to isolate the business logic in the class library (`devicelib.dll`) so it can be used in the very same CLI application or even in GUI. To take the advantage of asynchronous model you implement both sync and async endpoints:
+Now, you decided that you want to isolate the business logic in the class library (`devicelib.dll`) so it can be used in the very same CLI application or even in GUI. To take advantage of the asynchronous model you implement both sync and async endpoints:
 
 `devicelib.exe` code:
 
@@ -311,7 +311,7 @@ static void Main()
 }
 ```
 
-#### "Partial Class" use cases
+#### "Partial Class"
 
 _Generating additional asynchronous methods for the given class:_
 
@@ -406,7 +406,7 @@ partial class BankService
 </tr>
 </table>
 
-#### "Extension Methods" use cases
+#### "Extension Methods"
 
 _Generating additional asynchronous methods for the given class:_
 
