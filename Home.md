@@ -221,53 +221,7 @@ This is where AsyncIt is placed in the overall .NET concurrency model architectu
 
 ####  Extending user-defined types
 
-In this scenario, a user type containing sync/async methods is extended by additional source file(s) implementing addditional/missing API methods.
-The type can be extended either with an additional partial class definition or by the extension methods class.
-
-A typical usage can be illustrated by the code below.
-
-_Async scenario:_
- 
-```C#
-[Async]
-public partial class BankService
-{
-    public partial class OrderService
-    {
-        public Order GetOrder(int id){...}
-    }
-}
-...
-async Task OnButtonClick(object sender, EventArgs args)
-{
-    Order order = await service.GetOrderAsync(this.OrderId);
-    orderLabel.Text = order.Name;
-}
-```
-
-_Sync scenario:_
-
-```c#
-[Async(Interface = Interface.Sync)]
-partial class AccountService
-{
-    public async Task<Account> GetAccountAsync(int id){...}
-}
-...
-
-static void Main()
-{
-   var account = new AccountService().GetAccount(333);
-   
-   File.WriteAllText($"account_{account.Id}.txt", account.Balance.ToString());
-}
-```
-
-### Usage
-
-####  Extending user-defined types
-
-In this scenario, a user type containing sync/async methods is extended by additional source file(s) implementing addditional/missing API methods.
+In this scenario, a user type containing sync/async methods is extended by additional source file(s) implementing additional/missing API methods.
 The type can be extended either with an additional partial class definition or by the extension methods class.
 
 A typical usage can be illustrated by the code below.
