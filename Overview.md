@@ -509,6 +509,45 @@ public static class BankServiceExtensions
 </tr>
 </table>
 
+####  Extending external types
+
+_**NOTE: this is still a pending feature scheduled for future release(s), thus the API may change.**_
+
+In this scenario, a user type containing sync/async methods is extended by additional source file(s) implementing additional/missing API methods.
+The type can be extended either with an additional partial class definition or by the extension methods class.
+
+A typical usage can be illustrated by the code below.
+
+_Async scenario:_
+ 
+```C#
+[AsyncExternal(Name = "System.IO", Type="System.IO.Directory")];
+...
+async Task OnButtonClick(object sender, EventArgs args)
+{
+    string[] folders = await Directory.GetDirectoriesAsync(workingDir);
+    foreach(var path in folders)
+      foldersListBox.Add(path);
+}
+```
+
+_Sync scenario:_
+
+```c#
+[AsyncExternal(Name = "System.Net", Type="System.Net.Http.HttpClient", Interface = Interface.Sync)];
+
+...
+
+static void Main() 
+    => File.WriteAllText(
+           "temperature.txt", 
+           new HttpClient().GetString("https://www.weather.com/temperature"));
+```
+
+
+
+
+
 ## Limitations
 
 &lt; under construction &gt;
