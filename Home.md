@@ -215,7 +215,7 @@ AsyncIt does not do anything fancy. Similar to the `await` keyword it cannot mag
 
 This is where AsyncIt is placed in the overall .NET concurrency model architecture: 
 
-![image](https://github.com/oleg-shilo/AsyncIt/assets/16729806/22cedf0b-5dd5-4a62-878c-bb1337bc7b51)
+![image](https://github.com/oleg-shilo/AsyncIt/assets/16729806/dec186b7-706b-4aee-817b-9e7472c46fc9)
 
 ### Usage
 
@@ -475,7 +475,7 @@ A typical usage can be illustrated by the code below.
 _Async scenario:_
  
 ```C#
-[AsyncExternal(Name = "System.IO", Type="System.IO.Directory")];
+[AsyncExternal(Assembly = "System.IO", Type="System.IO.Directory")];
 ...
 async Task OnButtonClick(object sender, EventArgs args)
 {
@@ -488,7 +488,7 @@ async Task OnButtonClick(object sender, EventArgs args)
 _Sync scenario:_
 
 ```c#
-[AsyncExternal(Name = "System.Net", Type="System.Net.Http.HttpClient", Interface = Interface.Sync)];
+[AsyncExternal(Assembly = "System.Net", Type="System.Net.Http.HttpClient", Interface = Interface.Sync)];
 
 ...
 
