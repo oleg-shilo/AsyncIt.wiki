@@ -4,12 +4,51 @@ Welcome to the AsyncIt wiki!
 
 ####  Extending user-defined types
 
-In this scenario, a user type containing sync/async methods is extended by additional source file(s) implementing missing API methods.
+In this scenario, a user type containing sync/async methods is extended by additional source file(s) implementing addditional/missing API methods.
 The type can be extended either with an additional partial class definition or by the extension methods class.
 
-##### Partial Class
+A typical usage can be illustrated by the code below.
 
-###### Generating additional asynchronous methods for the given class: 
+_Async scenario:_
+ 
+```C#
+[Async]
+public partial class BankService
+{
+    public partial class OrderService
+    {
+        public Order GetOrder(int id){...}
+    }
+}
+...
+async Task OnButtonClick(object sender, EventArgs args)
+{
+    Order order = await service.GetOrderAsync(this.OrderId);
+    orderLabel.Text = order.Name;
+}
+```
+
+_Sync scenario:_
+
+```c#
+[Async(Interface = Interface.Sync)]
+partial class AccountService
+{
+    public async Task<Account> GetAccountAsync(int id){...}
+}
+...
+
+static void Main()
+{
+   var account = new AccountService().GetAccount(333);
+   
+   File.WriteAllText($"account_{account.Id}.txt", account.Balance.ToString());
+}
+```
+
+#### "Partial Class" use cases
+
+###### Generating additional asynchronous methods for the given class:
 
 <table style="width:100%">
 <tr><td> User Code</td> <td> Additional generated code </td></tr>
@@ -75,17 +114,19 @@ partial class AccountService
 
 ```C#
 [Async(Interface = Interface.Full)]
-partial class AccountService
+partial class BankService
 {
-    public async Task<Account> GetAccountAsync(int id) {...}
-    public User GetUser(string name) {...}
+    public async Task<Account> GetAccountAsync(int id)
+    {...}
+    public User GetUser(string name) 
+    {...}
 ```
 
 </td>
 <td>
 
 ```C#
-partial class AccountService
+partial class BankService
 {
     public Account GetAccount(int id)
         => GetAccountAsync(id).Result;
@@ -98,5 +139,102 @@ partial class AccountService
 </tr>
 </table>
 
+#### "Extension Methods" use cases
+
+###### Generating additional asynchronous methods for the given class:
+
+<table >
+<tr><td> User Code</td> <td> Additional generated code </td></tr>
+<tr><td> 
+
+```C#
+[Async(Algorithm = Algorithm.ExtensionMethods)]
+public partial class BankService
+{
+    public class OrderService
+    {
+        public Order GetOrder(int id) 
+        {...}
+```
+
+</td>
+<td>
+
+```C#
+public static class BankServiceExtensions
+{
+    public static class OrderService
+    {
+        public static Task<Order> GetOrderAsync(this OrderService service, int id)
+            => Task.Run(() => service.GetOrder(id));
+```
+
+</td>
+</tr>
+</table>
+
+###### Generating additional synchronous methods for the given class: 
+
+<table >
+<tr><td> User Code</td> <td> Additional generated code </td></tr>
+<tr><td> 
+
+```C#
+[Async(
+    Algorithm = Algorithm.ExtensionMethods, 
+    Interface = Interface.Sync)]
+partial class AccountService
+{
+    public async Task<Account> GetAccountAsync(int id)
+    {...}
+```
+
+</td>
+<td>
+
+```C#
+public static class AccountServiceExtensions
+{
+    public static Account 
+        GetAccount(this AccountService service, int id)
+            => service.GetAccountAsync(id).Result;
+```
+
+</td>
+</tr>
+</table>
+
+###### Generating additional synchronous and asynchronous methods for the given class: 
+
+<table style="width:100%">
+<tr><td> User Code</td> <td> Additional generated code </td></tr>
+<tr><td> 
+
+```C#
+[Async(Interface = Interface.Full)]
+partial class BankService
+{
+    public async Task<Account> GetAccountAsync(int id)
+    {...}
+    public User GetUser(string name) 
+    {...}
+```
+
+</td>
+<td>
+
+```C#
+partial class BankService
+{
+    public Account GetAccount(int id)
+        => GetAccountAsync(id).Result;
+
+    public Task<User> GetUserAsync(string name)
+        => Task.Run(() => GetUser(name));
+```
+
+</td>
+</tr>
+</table>
 
 
