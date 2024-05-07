@@ -87,3 +87,82 @@ async int GetFibonacciItem(int index)
     return result;
 }
 ```
+The code above is a not real but possible syntax that was not implemented by the C# team. But let's assume for a moment that it is real. 
+
+This syntax is very elegant as the asynchronous implementation of the business logic is fully identical to the synchronous one except a single token `async` that indicates the developer intent: "I want this method to be invoked asynchronously".
+
+In an essense it is exactly what the idea of Aspect Oriented Programming is:
+
+>  It does so by adding behavior to existing code (an advice) without modifying the code, instead separately specifying which code is modified via a "pointcut" specification.<br>This allows behaviors that are not central to the business logic (such as logging) to be added to a program without cluttering the code of core functions. 
+ ([Wikipedia](https://en.wikipedia.org/wiki/Aspect-oriented_programming))
+
+You have your direct implementation of your business logic and then you simply "sprinkle it" with aspects (attributes, special keywords, etc.) to indicate an additional intention context.
+
+This is an important point. If we embrace _Convention over configuration_ then we can go even further with this syntax. Why do we need to "commit" to a specific intent in the method implementation, while it is a method caller who is the carrier of the intent. What is we move the `async` aspect there, from the method to the method caller?
+If we do so then we can have a single synchronous implementation of a pure business logic that can be invoked both synchronously and asynchronously. The caller will indicate how:   
+
+```C#
+int GetFibonacciItem(int index)
+{
+    int result = 0;
+    // calculating Fibonacci sequence 
+    // here and storing it in 'result'
+    return result;
+}
+
+. . .
+
+// synchronous caller 
+int result =  GetFibonacciItem(5);
+
+// asynchronous caller 
+int result = async GetFibonacciItem(5);
+
+```  
+
+Such syntax is possible simply because for all calls with `async` the compiler can emit the required wrapping in the `Task.Run<T>` without user involvement. 
+
+We just introduced in our imaginary syntax a concurrency aspect `async`. Though we will need two values of this aspect. One for the intent to execute an action asynchronously without waiting for the result. Let's give it the name `async`. And another one `await` for the intent to execute an action asynchronously and wait for the result.
+
+```C#
+// asynchronous call with waiting 
+int result = await GetFibonacciItem(5);
+
+// asynchronous call without waiting
+async LogToDB(result);
+``` 
+
+Such syntax would allow us to have a clean API codebase not cluttered with a noisy mishmash of async and sync methods.
+
+Well... it was our imaginary experiment with the syntax. The existing `async` syntax is very different. If we propose this syntax today, most likely the C# team response will be the same is in 2002 - "It's too late".
+
+But... it's not completely late. While we cannot change the syntax, we can achieve the state when the developer only defines the algorithm of the method without defining specific "concurrency variant" of this method: `async`, `sync` or even both (as a good API would do).
+
+With AsyncIt, one can simply implement a method and simply ask compiler to emit both "concurrency variant" of it. We only need to mark the parent class with the `async` aspect (attribute):
+
+```C#
+[Async]
+public partial class FibonacciCalculator
+{
+    public int GetFibonacciItem(int index)
+	{
+	    int result = 0;
+	    // calculating Fibonacci sequence 
+	    // here and storing it in 'result'
+	    return result;
+	}
+}  
+```
+
+After that the compiled assembly will have the `FibonacciCalculator` class with both synchronous and asynchronous version of the `GetFibonacciItem` method:
+
+
+```C#
+public class FibonacciCalculator
+{
+    public int GetFibonacciItem(int index) {...}
+	public Task<int> GetFibonacciItemAsync() {...} 
+}  
+```
+
+This is, in the essence, all what AsyncIt is about. 
