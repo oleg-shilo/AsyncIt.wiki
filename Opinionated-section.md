@@ -26,7 +26,7 @@ In C# instantiation can also place the new object in the memory stack or heap. H
 User user = new User(); 	// memory heap / memory stack
 ```
 
-In fact, operator `new` plays absolutely no role in instantiation at all. Even though in the later C# syntax, the keyword `new` found the places in other scenarios (e.g. member hiding) it still playes no role in instantiation. 
+In fact, operator `new` plays absolutely no role in instantiation at all. Even though in the later C# syntax, the keyword `new` found the places in other scenarios (e.g. member hiding) it still plays no role in instantiation. 
 
 Thus a simple syntax expression for the instantiation as below would work as well, should the C# team make a different decision about C# syntax when it was designed:
 
@@ -42,7 +42,7 @@ And this is where C# `new`-syntax violates the _Convention over configuration_ p
 
 Async 
 
-Unfortunately C# `async` keyword is also a good illustration of missed _Convention over configuration_ opportunity. Here is why.
+Unfortunately, C# `async` keyword is also a good illustration of missed _Convention over configuration_ opportunity. Here is why.
 
 The `async` keyword plays a dual role: 
 1. Indicating the method signature should comply with the asynchronous invocation model based on the `Task` type.
@@ -68,13 +68,13 @@ Task<int> GetFibonacciItem(int index)
 The important aspect of this implementation is that awaitable method must return `Task<T>`.
 With the introduction of the `async` keyword, someone made an excellent decision to allow dropping the token `Task` in the method body and simply infer it from the delegate return type. 
 
-Brilliant! It's only logical. A method marked with `async` is not allowed to have any other return type but the business logic return type wrapped in the `Task<T>`. So why do we need to force users to doe the return value wraping again and again with every implementation of every asynchronous method? 
+Brilliant! It's only logical. A method marked with `async` is not allowed to have any other return type but the business logic return type wrapped in the `Task<T>`. So why do we need to force users to do the return value wrapping again and again with every implementation of every asynchronous method? 
 
 This is how the same functionality looks when implemented with `async`.
 
 ![image](https://github.com/oleg-shilo/AsyncIt/assets/16729806/7736e8e2-00ed-41c3-82cc-afb93a03c568)
 
-But look at how in result the return type in the method signature is different to the result type returned from the method body. And more importantly, this difference serves no purpose (kinda like `new` operator). 
+But look at how in the result the return type in the method signature is different to the result type returned from the method body. And more importantly, this difference serves no purpose (kinda like `new` operator). 
 
 The overall syntax would greatly benefit if only the next logical step was taken and the signature return type got the same treatment as in the method body:
 
@@ -89,17 +89,18 @@ async int GetFibonacciItem(int index)
 ```
 The code above is a not real but possible syntax that was not implemented by the C# team. But let's assume for a moment that it is real. 
 
-This syntax is very elegant as the asynchronous implementation of the business logic is fully identical to the synchronous one except a single token `async` that indicates the developer intent: "I want this method to be invoked asynchronously".
+This syntax is very elegant as the asynchronous implementation of the business logic is fully identical to the synchronous one except for a single token `async` that indicates the developer's intent: "I want this method to be invoked asynchronously".
 
-In an essense it is exactly what the idea of Aspect Oriented Programming is:
+In essence, it is exactly what the idea of Aspect Oriented Programming is:
 
->  It does so by adding behavior to existing code (an advice) without modifying the code, instead separately specifying which code is modified via a "pointcut" specification.<br>This allows behaviors that are not central to the business logic (such as logging) to be added to a program without cluttering the code of core functions. 
+>  It does so by adding behaviour to existing code (an advice) without modifying the code, instead separately specifying which code is modified via a "pointcut" specification.<br>This allows behaviors that are not central to the business logic (such as logging) to be added to a program without cluttering the code of core functions. 
  ([Wikipedia](https://en.wikipedia.org/wiki/Aspect-oriented_programming))
 
-You have your direct implementation of your business logic and then you simply "sprinkle it" with aspects (attributes, special keywords, etc.) to indicate an additional intention context.
+You have the direct implementation of your business logic and then you simply "sprinkle it" with aspects (attributes, special keywords, etc.) to indicate an additional intention context.
 
-This is an important point. If we embrace _Convention over configuration_ then we can go even further with this syntax. Why do we need to "commit" to a specific intent in the method implementation, while it is a method caller who is the carrier of the intent. What is we move the `async` aspect there, from the method to the method caller?
-If we do so then we can have a single synchronous implementation of a pure business logic that can be invoked both synchronously and asynchronously. The caller will indicate how:   
+This is an important point. If we embrace _Convention over configuration_ then we can go even further with this syntax. Why do we need to "commit" to a specific intent in the method implementation, when it is a method caller (not the method) who is the carrier of the intent? What if we move the `async` aspect there, from the method to the method caller?
+
+If we do so then we can have a single synchronous implementation of a pure business logic that can be invoked both synchronously and asynchronously. And it I the the caller will indicate the concurrency aspect (sync vs async):   
 
 ```C#
 int GetFibonacciItem(int index)
@@ -120,9 +121,9 @@ int result = async GetFibonacciItem(5);
 
 ```  
 
-Such syntax is possible simply because for all calls with `async` the compiler can emit the required wrapping in the `Task.Run<T>` without user involvement. 
+Such syntax is possible simply because for all calls with `async` the compiler can emit the required wrapping in the `Task.Run<T>` on-fly without any user involvement. 
 
-We just introduced in our imaginary syntax a concurrency aspect `async`. Though we will need two values of this aspect. One for the intent to execute an action asynchronously without waiting for the result. Let's give it the name `async`. And another one `await` for the intent to execute an action asynchronously and wait for the result.
+We just introduced in our imaginary syntax a concurrency aspect `async`. However, we will need two values of this aspect. One for the intent to execute an action asynchronously without waiting for the result. Let's give it the name `async`. And another one `await` for the intent to execute an action asynchronously and wait for the result.
 
 ```C#
 // asynchronous call with waiting 
@@ -136,33 +137,33 @@ Such syntax would allow us to have a clean API codebase not cluttered with a noi
 
 Well... it was our imaginary experiment with the syntax. The existing `async` syntax is very different. If we propose this syntax today, most likely the C# team response will be the same is in 2002 - "It's too late".
 
-But... it's not completely late. While we cannot change the syntax, we can achieve the state when the developer only defines the algorithm of the method without defining specific "concurrency variant" of this method: `async`, `sync` or even both (as a good API would do).
+But... it's not completely late. While we cannot change the syntax, we can achieve the state when the developer only defines the algorithm of the method without defining a specific "concurrency variant" of this method: `async`, `sync` or even both (as a good API would do).
 
-With AsyncIt, one can simply implement a method and simply ask compiler to emit both "concurrency variant" of it. We only need to mark the parent class with the `async` aspect (attribute):
+With AsyncIt, one can simply implement a method and simply ask the compiler to emit both "concurrency variants" of it. We only need to mark the parent class with the `async` aspect (attribute):
 
 ```C#
 [Async]
 public partial class FibonacciCalculator
 {
     public int GetFibonacciItem(int index)
-	{
-	    int result = 0;
-	    // calculating Fibonacci sequence 
-	    // here and storing it in 'result'
-	    return result;
-	}
+    {
+	int result = 0;
+	// calculating Fibonacci sequence 
+	// here and storing it in 'result'
+	return result;
+    }
 }  
 ```
 
-After that the compiled assembly will have the `FibonacciCalculator` class with both synchronous and asynchronous version of the `GetFibonacciItem` method:
+After that, the compiled assembly will have the `FibonacciCalculator` class with both synchronous and asynchronous versions of the `GetFibonacciItem` method:
 
 
 ```C#
 public class FibonacciCalculator
 {
     public int GetFibonacciItem(int index) {...}
-	public Task<int> GetFibonacciItemAsync() {...} 
+    public Task<int> GetFibonacciItemAsync() {...} 
 }  
 ```
 
-This is, in the essence, all what AsyncIt is about. 
+This is, in essence, all that AsyncIt is about. 
