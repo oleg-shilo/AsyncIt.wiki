@@ -167,3 +167,4 @@ public class FibonacciCalculator
 ```
 
 This is, in essence, all that AsyncIt is about. 
+You can get more info here: https://github.com/oleg-shilo/AsyncIt/wiki
