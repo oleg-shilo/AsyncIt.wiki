@@ -238,6 +238,8 @@ You can always inspect the generated code in the Visual Studio solution explorer
 In this scenario, a user type containing sync/async methods is extended by additional source file(s) implementing additional/missing API methods.
 The type can be extended either with an additional partial class definition or by the extension methods class.
 
+_Note: if you want to exclude a method from processing with AsyncIt you can do this by marking the method with the `[Ignore]` attribte._ 
+
 A typical usage can be illustrated by the code below.
 
 _Async scenario:_
