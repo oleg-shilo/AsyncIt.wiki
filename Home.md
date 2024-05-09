@@ -12,7 +12,7 @@ This content is expressed in an article format as the most beneficial for unders
 
 Concurrency is a common problem that is handled by numerous languages and frameworks. The concept of parallelism is closely related to concurrency but is different and not covered by this overview or functionality of AsyncIt.
 
-While historically multi-threading arguably is the most common way of implementing concurrency modern languages and frameworks offer some alternatives even though often they might be implemented on top of multi-threading.
+While historically multi-threading arguably is the most common way of implementing concurrency, modern languages and frameworks offer some alternatives even though often they might be implemented on top of multi-threading.
 
 In .NET echo-system multi-threading is available out of the box and has not changed much since the beginning of the framework. It is present in both forms as a concurrency runtime and a syntactic paradigm.  
 
@@ -22,7 +22,7 @@ Even in the first release of .NET some alternative API and syntactic opportuniti
 
 But the most significant advance has happened in .NET 4.0-4.5 and in C# 5.0 with the introduction of the `Task` class and `async` and `await` keywords, which built upon the TPL.
 
-Since then C# asynchronous model has become a primary focus of many developers and researchers as a programming paradigm.
+Since then C# asynchronous model has become a primary focus of many developers and researchers.
 
 The evolution of asynchronous programming in C# reflects a broader trend in software development towards applications that are more responsive and scalable. Each iteration in the language's development has aimed to make asynchronous programming more accessible and manageable for developers.
 
@@ -43,7 +43,7 @@ While the support for `async/await` is merely a syntactic sugar. But all togethe
 
 That last point above is the most significant practical benefit every developer can easily experience.
 
-Asynchronous programming allows developers to express asynchronous business logic in a way that resembles synchronous, or linear, code flow. This in turn makes it easier to write clean and maintainable code. I found it extremely accurate:
+Asynchronous programming allows developers to express asynchronous business logic in a way that resembles synchronous, or linear, code flow. This in turn makes it easier to write clean and maintainable code. 
 
 Word of caution. You need to apply async/await to solve the right type of problem. I'd like to quote this excellent answer from this [discussion](https://stackoverflow.com/questions/39522131/why-are-web-apps-going-crazy-with-await-async-nowadays).
 
@@ -139,7 +139,7 @@ Perfect. This is how you design your good-feel API. You have done good job.
 
 In reality, however, you often get API that is either pure-synchronous or pure-asynchronous. Only occasionally an API will provide both models and even if it does it's often imbalanced on one or another side. And this is the problem.
 
-Authors often assume certain consumption API scenarios, which may not be the way the users intend to use this library.
+Authors often assume certain API consumption scenarios, which may not be the way the users intend to use this library.
 
 If only asynchronous API is provided then in the synchronous models like CLI applications user will need to mark all invoking method declarations as `async` (including the whole invoke chain up to the static main), place an extra call `await` when invoking the API endpoint. And all this for no benefits whatsoever. In fact, there will be some drawbacks:
 
@@ -491,7 +491,7 @@ A typical usage can be illustrated by the code below.
 _Async scenario:_
  
 ```C#
-[AsyncExternal(Assembly = "System.IO", Type="System.IO.Directory")];
+[assembly: AsyncExternal(typeof(Directory))]
 ...
 async Task OnButtonClick(object sender, EventArgs args)
 {
@@ -504,7 +504,7 @@ async Task OnButtonClick(object sender, EventArgs args)
 _Sync scenario:_
 
 ```c#
-[AsyncExternal(Assembly = "System.Net", Type="System.Net.Http.HttpClient", Interface = Interface.Sync)];
+[assembly: AsyncExternal(typeof(Directory), Interface.Sync)]
 
 ...
 
