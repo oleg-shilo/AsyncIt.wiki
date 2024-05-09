@@ -281,6 +281,8 @@ static void Main()
 }
 ```
 
+Now let's review specific use cases.
+
 #### "Partial Class"
 
 _Generating additional asynchronous methods for the given class:_
