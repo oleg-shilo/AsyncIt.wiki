@@ -1,40 +1,40 @@
 # Overview
 
-AsyncIt is a NuGet package library that allows the automatic generation of synchronous and asynchronous APIs.
+AsyncIt is a NuGet package library that allows the automatic generation of additional synchronous and asynchronous APIs for existing user codebase and external packages.
 
-It aims to extend user-defined CLR types by automating otherwise manual definitions of reparative and straightforward routines. Thus the development and the consumption of the released API are simplified due to the balanced (close to ideal) ratio of the synchronous and asynchronous API endpoints:
+It aims to extend user-defined CLR types by automating the otherwise manual process of defining repetitive and straightforward routines. Thus, the development, maintenance and consumption of the released API are simplified due to the balanced (close to ideal) ratio of the synchronous and asynchronous API endpoints:
 
 &nbsp;&nbsp;&nbsp;_**Every functionality point has both Async and Sync API endpoints available.**_
 
-This content is expressed in an article format as the most beneficial for understanding the problem domain and the deep reasons for the presented solution. But if you are a TLDR-person you may prefer to jump straight to the [Usage](#usage) section.
+This content is expressed in an article format as the most beneficial for understanding the problem domain and the deep reasons for the presented solution. But if you are a TLDR person, you may prefer to jump straight to the [Usage](#usage) section.
 
 ## Background
 
-Concurrency is a common problem that is handled by numerous languages and frameworks. The concept of parallelism is closely related to concurrency but is different and not covered by this overview or functionality of AsyncIt.
+Concurrency is a common problem handled by numerous languages and frameworks. Parallelism is closely related to concurrency but is different and not covered by this overview or functionality of AsyncIt.
 
-While historically multi-threading arguably is the most common way of implementing concurrency, modern languages and frameworks offer some alternatives even though often they might be implemented on top of multi-threading.
+While historically, multi-threading arguably is the most common way of implementing concurrency, modern languages and frameworks offer some alternatives, even though they might often be implemented on top of multi-threading.
 
-In .NET echo-system multi-threading is available out of the box and has not changed much since the beginning of the framework. It is present in both forms as a concurrency runtime and a syntactic paradigm.  
+In the .NET eco-system, multi-threading is available out of the box and has not changed much since the framework's beginning. It is present as a concurrency runtime and a syntactic paradigm.  
 
-> Note: the focus of AsyncIt is the improvements of the _**syntactic paradigm**_ but not on the runtime behaviour.
+> Note: the focus of AsyncIt is the improvements of the _**syntactic paradigm**_ but not the runtime behaviour.
 
-Even in the first release of .NET some alternative API and syntactic opportunities were available (e.g. `IAsyncResult`). Later "Event-based Asynchronous Pattern (EAP)" was introduced in .NET 2.0. 
+Even in the first release of .NET, some alternative API and syntactic opportunities were available (e.g. `IAsyncResult`). Later "Event-based Asynchronous Pattern (EAP)" was introduced in .NET 2.0. 
 
-But the most significant advance has happened in .NET 4.0-4.5 and in C# 5.0 with the introduction of the `Task` class and `async` and `await` keywords, which built upon the TPL.
+However, the most significant advancement has happened in .NET 4.0-4.5 and C# 5.0 with the introduction of the `Task` class and `async` and `await` keywords, which built upon the TPL.
 
-Since then C# asynchronous model has become a primary focus of many developers and researchers.
+Since then, the C# asynchronous model has become a primary focus of many developers and researchers.
 
-The evolution of asynchronous programming in C# reflects a broader trend in software development towards applications that are more responsive and scalable. Each iteration in the language's development has aimed to make asynchronous programming more accessible and manageable for developers.
+The evolution of asynchronous programming in C# reflects a broader trend in software development towards applications that are more responsive and scalable. Each iteration in the language's development has aimed on making asynchronous programming more accessible and manageable for developers.
 
-> _It can be debated but the rise of interest in `async` has originated in the JavaScript world. Where the concurrency problem was solved in a very different way compared to the other languages. Being bound by the constraints of its runtime environment (web browser with a single-threaded UI model) JS's answer was a callback mechanism ("continuation"). While dealing with the problem reasonably well, it led to the difficulties of managing more complex solutions. The next step was `Promise`. And eventually, JS has implemented `async/await`._
+> _It can be debated, but the rise of interest in `async` originated in the JavaScript world. The concurrency problem there was solved in a very different way compared to the other languages. Being bound by the constraints of its runtime environment (web browser with a single-threaded UI model) JS's answer was a callback mechanism ("continuation"). While dealing with the problem reasonably well, it led to the difficulties of managing more complex solutions. The next step was `Promise`. And eventually, JS has implemented `async/await`._
 
-It is important to recognize that .NET concurrency model is a complex solution composed of these fundamental architectural components (it is just an alternative view of the architecture presented in [.NET documentation](https://learn.microsoft.com/en-us/dotnet/standard/parallel-programming/)):
+It is important to recognize that .NET concurrency model is a complex solution composed of these fundamental architectural components (the diagram is an alternative view of the architecture presented in [.NET documentation](https://learn.microsoft.com/en-us/dotnet/standard/parallel-programming/)):
 
 ![image](https://github.com/oleg-shilo/AsyncIt/assets/16729806/bd1af08b-2bd3-4770-b2e2-b9a126a62bb2)
 
-The all "magic" is in the `Task` and `TaskScheduler`. Depending on which API you are using your routine may even be executed by the Parallel runtime and hosted on multiple CPU cores.
+All "magic" is in the `Task` and `TaskScheduler`. Depending on which API you are using, your routine may even be executed by the Parallel runtime and hosted on multiple CPU cores.
 
-While the support for `async/await` is merely a syntactic sugar. But all together they bring a significant improvement to the multiple aspects of the application behaviour at runtime:
+While the support for `async/await` is merely a syntactic sugar. But all together, they bring a significant improvement to the multiple aspects of the application behaviour at runtime:
 
 - Non-blocking IO operations
 - Improved Application Responsiveness
@@ -51,7 +51,7 @@ Word of caution. You need to apply async/await to solve the right type of proble
 
 ## Problem Statement
 
-While the benefits of Async model are obvious it's hard to ignore some practical difficulties when dealing with specific async-targeting APIs.
+While the benefits of the Async model are obvious, it's hard to ignore some practical difficulties when dealing with specific async-targeting APIs.
 
 Consider this use case. You need to develop a simple console application that reads the status of a device and saves it into a file.
 
@@ -86,7 +86,7 @@ class Application
 
 It works great, the code is readable, and life is great.
 
-Now, you decided that you want to isolate the business logic in the class library (`devicelib.dll`) so it can be used in the very same CLI application or even in GUI. To take advantage of the asynchronous model you implement both sync and async endpoints:
+Now, you decided to isolate the business logic in the class library (`devicelib.dll`) so it can be used in the very same CLI application or even in GUI. To take advantage of the asynchronous model, you implement both sync and async endpoints:
 
 `devicelib.exe` code:
 
@@ -113,7 +113,7 @@ public class DeviceLib
 }
 ```
 
-Now consuming this API will be like a walk in the park:
+Now, consuming this API will be like a walk in the park:
 
 UI application:
 
@@ -135,29 +135,31 @@ static void Main()
 }
 ```
 
-Perfect. This is how you design your good-feel API. You have done good job.
+Perfect. This is how you design your good-feel API. You have done a good job.
 
-In reality, however, you often get API that is either pure-synchronous or pure-asynchronous. Only occasionally an API will provide both models and even if it does it's often imbalanced on one or another side. And this is the problem.
+In reality, however, you often get APIs that are either pure-synchronous or pure-asynchronous. Only occasionally will an API provide both models, and even if it does, it's often imbalanced on one or another side. And this is the problem.
 
-Authors often assume certain API consumption scenarios, which may not be the way the users intend to use this library.
+Authors often assume certain API consumption scenarios, which may not be how users want to use this library.
 
-If only asynchronous API is provided then in the synchronous models like CLI applications user will need to mark all invoking method declarations as `async` (including the whole invoke chain up to the static main), place an extra call `await` when invoking the API endpoint. And all this for no benefits whatsoever. In fact, there will be some drawbacks:
+If only asynchronous API is provided, then in the synchronous models like CLI applications, the user will need to:
+- Mark all invoking method declarations as `async` (including the whole invoke chain up to the static main)
+- Place an extra call `await` when invoking the API endpoint. 
 
+And all this for no benefits whatsoever. In fact, there will be some drawbacks:
 - Code readability impact (e.g. Fluent Interface cannot be used, extra error handling might be needed)
 - The execution of the status reading routine will be performed in the thread, which is different to the caller thread. There is a chance that the TaskScheduler may recognize the action (task) as a short one and schedule it in the caller thread. This technique is called "work stealing". But "work stealing" is non-deterministic and one cannot and should not rely on it.
 
-If only synchronous API is provided then in the asynchronous models like UI applications user will need to do extra codding:
+Alternatively, if only synchronous API is provided, then in the asynchronous models like UI applications, the user will need to do extra codding:
+- Use `Task` or a thread to invoke the API.
+- Then, marshal the result back in the UI thread. Usually with the UI dispatcher (e.g. WPF Dispatcher).
 
-- Use Task or a thread to invoke the API.
-- Then marshal the result back in the UI thread. Usually with the UI dispatcher (e.g. WPF Dispatcher).
-
-All this can be avoided if only every class library exposes its functionality via dual set public API endpoints: synchronous and asynchronous.
+All this can be avoided if every class library exposes its functionality via a dual set of public API endpoints: synchronous and asynchronous.
 
 And this is exactly what AsyncIt is helping with.
 
 ## Solution
 
-AsyncIt is a source generator that is integrated into the .NET build process as a special tool type called "Analyzer". It is invoked by the compiler during the building of the assembly and allows the injection of missing API endpoints based on the present API. Thus if the assembly being built has `GetStatus` but not `GetStatusAsync` then AsyncIt will generate the missing method with a straightforward implementation. Or it can generate the synchronous API if it is not present in the original codebase:
+AsyncIt is a source generator integrated into the .NET build process as a special tool type - the so-called "Analyzer". It is invoked by the compiler during the assembly build, and it allows the injection of missing API endpoints based on the present API. Thus, if the assembly being built has `GetStatus` but not `GetStatusAsync`, AsyncIt will generate the missing method with a straightforward implementation. Alternatively it can generate the synchronous API if it is not present in the original codebase:
 
 - The API defines synchronous methods only:
 
@@ -213,7 +215,7 @@ AsyncIt is a source generator that is integrated into the .NET build process as 
 
 ### Architecture
 
-AsyncIt does not do anything fancy. Similar to the `await` keyword it cannot magically convert a synchronous routine into an asynchronous one and vice versa. It simply emits the code that the developer would type manually if he/she decides to use the API the concurrency way that the API author did not participate. 
+AsyncIt does not do anything fancy. Similar to the `await` keyword it cannot magically convert a synchronous routine into an asynchronous one and vice versa. AsyncIt simply emits the code that the developer would otherwise type manually if he/she decides to use the API in the way that the API author did not anticipate. 
 
 This is where AsyncIt is placed in the overall .NET concurrency model architecture: 
 
@@ -221,13 +223,13 @@ This is where AsyncIt is placed in the overall .NET concurrency model architectu
 
 ### Usage
 
-In order to integrate AsyncIt with your .NET project just add AsyncIt Nuget package. 
+To integrate AsyncIt with your .NET project, add AsyncIt Nuget package. 
 
 ```ps
-dotnet add package AsyncIt --version 1.0.0-pre
+dotnet add package AsyncIt
 ```
 
-That's it. Now you can mark any type you want to generate async/sync methods for, with the `[Async]` attribute (see the details below) and the new source code will be generated and included in the build. 
+That's it. Now you can mark any type for which you want to generate async/sync methods with the `[Async]` attribute (see the details below), and the new source code will be generated and included in the build. 
 
 You can always inspect the generated code in the Visual Studio solution explorer:   
 
@@ -235,8 +237,8 @@ You can always inspect the generated code in the Visual Studio solution explorer
 
 ####  Extending user-defined types
 
-In this scenario, a user type containing sync/async methods is extended by additional source file(s) implementing additional/missing API methods.
-The type can be extended either with an additional partial class definition or by the extension methods class.
+In this scenario, a user type containing sync/async methods is extended by additional source file(s) implementing additional API methods.
+The type can be extended with an additional partial class definition or by the extension methods class.
 
 _Note: if you want to exclude a method from processing with AsyncIt you can do this by marking the method with the `[Ignore]` attribte._ 
 
@@ -281,7 +283,7 @@ static void Main()
 }
 ```
 
-Now let's review specific use cases.
+Now, let's review specific use cases.
 
 #### "Partial Class"
 
@@ -483,21 +485,25 @@ public static class BankServiceExtensions
 
 ####  Extending external types
 
-_**NOTE: this is still a pending feature scheduled for future release(s), thus the API may change.**_
+In this scenario, an external type (from a referenced assembly) containing sync/async methods is extended by additional source file(s) implementing additional API methods.
+The type can be extended by the extension methods class.
 
-In this scenario, a user type containing sync/async methods is extended by additional source file(s) implementing additional/missing API methods.
-The type can be extended either with an additional partial class definition or by the extension methods class.
-
-A typical usage can be illustrated by the code below.
+A typical usage can be illustrated by the code below for generating on-fly synchronous methods for the `DirectoryInfo` and `HttpClient` classes.
 
 _Async scenario:_
  
 ```C#
-[assembly: AsyncExternal(typeof(Directory))]
+// For all synchronous methods of DirectoryInfo will be created an async equivalent by AsyncIt
+[assembly: AsyncExternal(typeof(DirectoryInfo), Interface.Async)] 
+
 ...
+
 async Task OnButtonClick(object sender, EventArgs args)
 {
-    string[] folders = await Directory.GetDirectoriesAsync(workingDir);
+    var info = new DirectoryInfo(workingDir);
+    
+    string[] folders = await info.GetDirectoriesAsync("*", SearchOption.AllDirectories);
+
     foreach(var path in folders)
       foldersListBox.Add(path);
 }
@@ -506,14 +512,15 @@ async Task OnButtonClick(object sender, EventArgs args)
 _Sync scenario:_
 
 ```c#
-[assembly: AsyncExternal(typeof(Directory), Interface.Sync)]
+// For all asynchronous methods of DirectoryInfo will be created a sync equivalent by AsyncIt
+[assembly: AsyncExternal(typeof(HttpClient), Interface.Sync)];
 
 ...
 
 static void Main() 
     => File.WriteAllText(
            "temperature.txt", 
-           new HttpClient().GetString("https://www.weather.com/temperature"));
+           new HttpClient().GetString("https://www.weather.com/au/melbourne/temperature"));
 ```
 
 ## Limitations
