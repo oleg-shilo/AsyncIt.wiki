@@ -34,7 +34,7 @@ Thus, a simple syntax expression for the instantiation as below would work as we
 User user = User(); 	
 ```
 
-This is where C# `new' syntax violates the _Convention over configuration_ principle. Current syntax requires the user to make more decisions (using more syntax tokens) than is actually required.
+This is where C# `new` syntax violates the _Convention over configuration_ principle. Current syntax requires the user to make more decisions (using more syntax tokens) than is needed.
 
 > Ironically, when .NET was just released, I logged to "Microsoft Connect" a feature request to remove the `new` operator. To my surprise, one of the C# group leaders responded to the request and... completely accepted my reasoning. He confirmed that the operator was not needed and it was rather a C++ legacy. Dropping it would have no impact on the language functionality. But... it is too late to change.  
 
@@ -73,9 +73,9 @@ This is how the same functionality looks when implemented with an alternative sy
 
 ![image](https://github.com/oleg-shilo/AsyncIt/assets/16729806/7736e8e2-00ed-41c3-82cc-afb93a03c568)
 
-However, look at how the return type in the method signature is different from the result return type in the method body. And more importantly, this difference serves no purpose (kinda like `new` operator). 
+However, look at how the return type in the method signature is different from the result return type in the method body (`Task<int>` vs `int`). And more importantly, this difference serves no purpose (kinda like `new` operator). 
 
-The overall syntax would greatly benefit if only the next logical step was taken and the signature return type got the same treatment as in the method body. Both of them are expressed the same way:
+The overall syntax would greatly benefit if only the next logical step was taken and the signature return type received the same treatment as in the method body. And both of them are expressed in the same way:
 
 ```C#
 async int GetFibonacciItem(int index)
