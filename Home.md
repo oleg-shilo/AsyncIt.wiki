@@ -326,7 +326,7 @@ _Generating additional synchronous methods for the given class:_
 <tr><td> 
 
 ```C#
-[Async(Interface = Interface.Sync)]
+[Async(Interface.Sync)]
 partial class AccountService
 {
     public async Task<Account> GetAccountAsync(int id)
@@ -354,7 +354,7 @@ _Generating additional synchronous and asynchronous methods for the given class:
 <tr><td> 
 
 ```C#
-[Async(Interface = Interface.Full)]
+[Async(Interface.Full)]
 partial class BankService
 {
     public async Task<Account> GetAccountAsync(int id)
@@ -389,7 +389,7 @@ _Generating additional asynchronous methods for the given class:_
 <tr><td> 
 
 ```C#
-[Async(Algorithm = Algorithm.ExtensionMethods)]
+[Async(Algorithm.ExtensionMethods)]
 public partial class BankService
 {
     public class OrderService
@@ -423,8 +423,8 @@ _Generating additional synchronous methods for the given class:_
 
 ```C#
 [Async(
-    Algorithm = Algorithm.ExtensionMethods, 
-    Interface = Interface.Sync)]
+    Algorithm.ExtensionMethods, 
+    Interface.Sync)]
 partial class AccountService
 {
     public async Task<Account> GetAccountAsync(int id)
@@ -454,8 +454,8 @@ _Generating additional synchronous and asynchronous methods for the given class:
 
 ```C#
 [Async(
-    Algorithm = Algorithm.ExtensionMethods, 
-    Interface = Interface.Full)]
+    Algorithm.ExtensionMethods, 
+    Interface.Full)]
 partial class BankService
 {
     public async Task<Account> GetAccountAsync(int id)
