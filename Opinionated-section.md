@@ -116,7 +116,7 @@ int result = async GetFibonacciItem(5);
 
 ```  
 
-Such syntax is possible simply because for all calls with `async` the compiler can emit the required wrapping in the `Task.Run<T>` on-fly without user involvement. 
+Such syntax is possible simply because for all calls with `async`, the compiler can emit the required wrapping in the `Task.Run<T>` on-fly without user involvement. 
 
 _Interestingly enough, it is exactly the syntax model the GO team implemented for GO. A routine `func checkUrl(url string)` can be invoked asynchronously and synchronously based on how you call it. With or without the asynchronous aspect `go`:_
 
@@ -125,9 +125,9 @@ checkUrl("https://www.easyjet.com/")    // sync
 
 go checkUrl("https://www.easyjet.com/")   // async 
 ```
-Well done GO! That simple. Brilliant!
+Well done, GO! That simple. Brilliant!
 
-We just introduced a concurrency aspect, ' async, ' in our imaginary syntax. However, we may want to have two versions of this aspect. One for the intent to execute an action asynchronously without waiting for the result. Let's give it the name `async`. And another one `await` for the intent to execute an action asynchronously and wait for the result.
+We just introduced a concurrency aspect, ' async, ' in our imaginary syntax. However, we may want to have two versions of this aspect. One for the intent to execute an action asynchronously without waiting for the result. Let's give it the name `async`. And another one, `await` for the intent to execute an action asynchronously and wait for the result.
 
 ```C#
 // asynchronous call with waiting 
@@ -139,12 +139,12 @@ async LogToDB(result);
 
 Such syntax would allow us to have a clean API codebase that is not cluttered with a noisy mishmash of async and sync methods.
 
-Well... it was our imaginary experiment with the syntax. The existing C# `async` syntax is very different. If this syntax is proposed today, most likely the C# team response will be the same is in 2002 - "It's too late".
+Well, it was our imaginary experiment with the syntax. The existing C# `async` syntax is very different. If this syntax is proposed today, the C# team's response will most likely be the same as it was in 2002 - "It's too late."
 
-But... it's not completely late. While we cannot change the existing C# syntax, we can achieve the te dev experience when the developer only defines a method as an algorithm of the business logic without defining any specific "concurrency version" of this method. 
-And async or sync behavier of this method will depends only on the way you call it. This is what AsyncIt achieves. The solutioon is not as elegant as in GO but delievers similar experience.
+But... it's not completely late. While we cannot change the existing C# syntax, we can achieve the dev experience when the developer only defines a method as an algorithm of the business logic without defining any specific "concurrency version" of this method. 
+The async or sync behaviour of this method depends only on how you call it (with or without `Async` suffix). This is what AsyncIt achieves. The solution is not as elegant as in GO but delivers a similar experience.
 
-With AsyncIt, developer can implement a method and simply ask the compiler to emit both "concurrency versions" of it. We only need to mark the parent class with the `async` aspect (attribute) for that:
+With AsyncIt, a developer can implement a method and ask the compiler to emit both "concurrency versions" of it. We only need to mark the parent class with the `async` aspect (attribute) for that:
 
 ```C#
 [Async]
