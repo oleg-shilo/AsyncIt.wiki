@@ -7,7 +7,7 @@ This page (Opinion piece) expresses my personal view on the evolution of the C# 
 This is how [Wikipedia](https://en.wikipedia.org/wiki/Convention_over_configuration) defines one of the major SW design principles:
 > Convention over configuration (also known as coding by convention) is a software design paradigm used by software frameworks that attempts to decrease the number of decisions that a developer using the framework is required to make without necessarily losing flexibility and not repeating yourself (DRY) principles.
 
-One may ask how it is relevant to C# Async. Well, let's take one step back to the history. Let's talk about how _Convention over configuration_ can be applied in the programming language syntax. Yes, this design principle is generic and it can be used in any problem domain including others than SW ARchitecture.
+One may ask how it is relevant to C# Async. Well, let's take one step back to the history. Let's talk about how _Convention over configuration_ can be applied in the programming language syntax. Yes, this design principle is generic and it can be used in any problem domain including others than SW Architecture.
 
 Let's look at how the operator `new` is used in C++ and C#.
 
@@ -43,8 +43,8 @@ So the existence of C# `new` operator is a case of missed _Convention over confi
 Unfortunately, the C# `async` keyword is also a missed _Convention over configuration_ opportunity. Here is why.
 
 The `async` keyword plays a dual role: 
-1. Indicating the method signature should comply with the asynchronous invocation model based on the `Task` type.
-2. Allowing the use of `await` keyword in the method body.
+- Indicating the method signature should comply with the asynchronous invocation model based on the `Task` type.
+- Allowing the use of `await` keyword in the method body.
 
 We will focus on the first one for now.
 
