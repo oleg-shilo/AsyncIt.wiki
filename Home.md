@@ -34,7 +34,7 @@ It is important to recognize that .NET concurrency model is a complex solution c
 
 All "magic" is in the `Task` and `TaskScheduler`. Depending on which API you are using, your routine may even be executed by the Parallel runtime and hosted on multiple CPU cores.
 
-While the support for `async/await` is merely a syntactic sugar. But all together, they bring a significant improvement to the multiple aspects of the application behaviour at runtime:
+While the support for `async/await` is almost merely a syntactic sugar. But all together, they bring a significant improvement to the multiple aspects of the application behaviour at runtime:
 
 - Non-blocking IO operations
 - Improved Application Responsiveness
