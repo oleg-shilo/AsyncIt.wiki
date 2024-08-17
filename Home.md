@@ -525,4 +525,26 @@ static void Main()
 
 ## Limitations
 
-&lt; under construction &gt;
+Conceptually, AsyncIt is an automation solution. It simply automates the work the developer would need to do when handling async-related scenarios.
+
+AsyncIt does not implement asynchronicity nor promote a certain way of dealing with it. Thus for an existing synchronous API, AsyncIt can generate an async wrapper that allows transparent thread-marshalling and execution continuation but it does not change the nature of the wrapped API that remains as it was implemented by the API creator. 
+
+Similarly, generated sync methods are simply wrappers around `Task.Result`. This does not mean that you are encouraged to favour 
+
+```C#
+var result = fooAsync().Result;
+``` 
+
+over 
+
+```C#
+var result = await fooAcync();
+``` 
+
+It only means that if you choose `*.Result` path, then you can do it very comfortably by using the AsyncIt wrapper:
+
+```C#
+var result = foo();
+```
+
+Thus AsyncIt is not a "functionality product" but a development experience improvement utility.
